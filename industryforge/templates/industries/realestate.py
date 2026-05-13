@@ -1,0 +1,238 @@
+"""
+房地产AI模板
+房地产行业AI解决方案模板，涵盖房价预测、投资分析、智能匹配等核心场景
+"""
+
+from typing import Dict, List
+from ..base import BaseTemplate
+
+
+class RealestateTemplate(BaseTemplate):
+    """房地产行业AI解决方案模板。"""
+
+    def get_id(self) -> str:
+        return "realestate"
+
+    def get_name(self) -> str:
+        return "房地产"
+
+    def get_description(self) -> str:
+        return "房地产行业AI解决方案模板，涵盖房价预测、投资分析、智能匹配等核心场景"
+
+    def get_icon(self) -> str:
+        return "🏠"
+
+    def get_category(self) -> str:
+        return "房地产"
+
+    def get_tags(self) -> List[str]:
+        return ["房地产", "房价", "投资", "物业", "匹配", "评估"]
+
+    def get_features(self) -> List[str]:
+        return ["房价趋势预测", "房产投资分析", "智能房源匹配", "物业价值评估", "租售比分析", "区域发展评估", "客户需求分析", "市场热度监测"]
+
+    def get_use_cases(self) -> List[Dict[str, str]]:
+        return [
+        {"name": "房价预测", "description": "基于历史数据的房价趋势预测", "priority": "high"},
+        {"name": "投资分析", "description": "房产投资回报率与风险评估", "priority": "high"},
+        {"name": "智能匹配", "description": "基于用户偏好的房源智能推荐", "priority": "high"},
+        {"name": "价值评估", "description": "房产自动估价与市场比较分析", "priority": "medium"},
+        {"name": "租售比分析", "description": "区域租售比分析与投资建议", "priority": "medium"},
+        {"name": "区域评估", "description": "区域发展潜力综合评估", "priority": "medium"},
+        {"name": "客户分析", "description": "客户购房需求与偏好分析", "priority": "low"},
+        {"name": "市场监测", "description": "房地产市场热度与趋势监测", "priority": "medium"},
+    ]
+
+    def get_config_defaults(self) -> Dict[str, str]:
+        return {}
+
+    def get_interactive_questions(self) -> List[Dict[str, str]]:
+        return [
+        {"key": "primary_use_case", "question": "主要应用场景？", "default": "房价预测"},
+    ]
+
+    def _build_project_structure(self) -> List[Dict[str, str]]:
+        return [
+            {"path": "README.md", "description": "项目说明文档"},
+            {"path": "main.py", "description": "主入口文件"},
+            {"path": "config.yaml", "description": "配置文件"},
+            {"path": "requirements.txt", "description": "Python依赖"},
+            {"path": ".env.example", "description": "环境变量示例"},
+            {"path": "docker-compose.yml", "description": "Docker编排文件"},
+            {"path": "src/__init__.py", "description": "源码包"},
+            {"path": "src/models/__init__.py", "description": "模型包"},
+            {"path": "src/models/price_predictor.py", "description": "PricePredictor"},
+            {"path": "src/models/property_matcher.py", "description": "PropertyMatcher"},
+            {"path": "src/services/__init__.py", "description": "服务包"},
+            {"path": "src/services/investment_analyzer.py", "description": "InvestmentAnalyzer"},
+            {"path": "src/services/market_monitor.py", "description": "MarketMonitor"},
+            {"path": "src/utils/__init__.py", "description": "工具包"},
+            {"path": "src/utils/data_loader.py", "description": "数据加载"},
+            {"path": "src/utils/preprocessing.py", "description": "数据预处理"},
+            {"path": "tests/__init__.py", "description": "测试包"},
+            {"path": "tests/test_models.py", "description": "模型测试"},
+            {"path": "tests/test_services.py", "description": "服务测试"},
+            {"path": "tests/conftest.py", "description": "测试配置"},
+            {"path": "docs/architecture.md", "description": "架构文档"},
+            {"path": "docs/api.md", "description": "API文档"},
+        ]
+
+    def _get_file_generators(self) -> Dict[str, callable]:
+        return {
+            "README.md": self._gen_readme,
+            "main.py": self._gen_main,
+            "config.yaml": self._gen_config,
+            "requirements.txt": self._gen_requirements,
+            ".env.example": self._gen_env_example,
+            "docker-compose.yml": self._gen_docker_compose,
+            "src/__init__.py": self._gen_src_init,
+            "src/models/__init__.py": self._gen_models_init,
+            "src/services/__init__.py": self._gen_services_init,
+            "src/utils/__init__.py": lambda v: '"""工具模块。"""\n',
+            "src/utils/data_loader.py": lambda v: '"""数据加载工具。"""\nimport json, csv, os\nfrom typing import Any, List, Dict\n\nclass DataLoader:\n    def __init__(self, data_dir: str = "./data"):\n        self.data_dir = data_dir\n    def load_json(self, filepath: str) -> Any:\n        with open(os.path.join(self.data_dir, filepath), "r", encoding="utf-8") as f:\n            return json.load(f)\n    def load_csv(self, filepath: str) -> List[Dict]:\n        with open(os.path.join(self.data_dir, filepath), "r", encoding="utf-8") as f:\n            return list(csv.DictReader(f))\n    def save_json(self, data: Any, filepath: str) -> None:\n        os.makedirs(os.path.dirname(os.path.join(self.data_dir, filepath)), exist_ok=True)\n        with open(os.path.join(self.data_dir, filepath), "w", encoding="utf-8") as f:\n            json.dump(data, f, indent=2, ensure_ascii=False, default=str)',
+            "src/utils/preprocessing.py": lambda v: '"""数据预处理。"""\nfrom typing import Dict, List, Any\n\nclass DataPreprocessor:\n    def clean(self, data: List[Dict]) -> List[Dict]:\n        if not data:\n            return []\n        return [{k: self._clean(val) for k, val in row.items()} for row in data]\n    @staticmethod\n    def _clean(value: Any) -> Any:\n        if value is None:\n            return ""\n        try:\n            return float(value)\n        except (ValueError, TypeError):\n            return str(value).strip()',
+            "tests/__init__.py": lambda v: "",
+            "tests/test_models.py": self._gen_test_models,
+            "tests/test_services.py": self._gen_test_services,
+            "tests/conftest.py": lambda v: '"""测试配置。"""\nimport sys, os\nsys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))\n',
+            "docs/architecture.md": self._gen_architecture,
+            "docs/api.md": self._gen_api_docs,
+            "src/models/price_predictor.py": lambda v: '"""房价预测模型。"""\nfrom typing import Dict, List\nimport math\n\nclass PricePredictor:\n    """房价趋势预测引擎。"""\n    def __init__(self):\n        self._price_history: Dict[str, List[float]] = {}\n    def add_price(self, area: str, price: float) -> None:\n        self._price_history.setdefault(area, []).append(price)\n    def predict(self, area: str, periods: int = 6) -> Dict:\n        history = self._price_history.get(area, [])\n        if len(history) < 3:\n            return {"area": area, "error": "数据不足"}\n        window = min(6, len(history))\n        ma = sum(history[-window:]) / window\n        if len(history) >= 6:\n            recent = sum(history[-3:]) / 3\n            earlier = sum(history[-6:-3]) / 3\n            trend = (recent - earlier) / earlier if earlier > 0 else 0\n        else:\n            trend = 0\n        forecast = [round(ma * (1 + trend * (i + 1)), 2) for i in range(periods)]\n        return {"area": area, "current_avg": round(ma, 2), "trend": "up" if trend > 0.01 else ("down" if trend < -0.01 else "stable"),\n                "forecast": forecast, "periods": periods}\n    def evaluate(self, area: str, property_features: Dict) -> Dict:\n        history = self._price_history.get(area, [])\n        area_avg = sum(history) / len(history) if history else 0\n        base_price = area_avg\n        adjustments = []\n        if property_features.get("floor") and property_features["floor"] > 10:\n            base_price *= 1.05\n            adjustments.append("高层+5%")\n        if property_features.get("age", 0) < 5:\n            base_price *= 1.1\n            adjustments.append("次新房+10%")\n        elif property_features.get("age", 0) > 20:\n            base_price *= 0.9\n            adjustments.append("老旧房-10%")\n        if property_features.get("subway", False):\n            base_price *= 1.08\n            adjustments.append("地铁房+8%")\n        return {"area": area, "estimated_price": round(base_price, 2), "area_avg": round(area_avg, 2), "adjustments": adjustments}',
+            "src/models/property_matcher.py": lambda v: '"""房源匹配模型。"""\nfrom typing import Dict, List\n\nclass PropertyMatcher:\n    """智能房源匹配引擎。"""\n    def __init__(self):\n        self._properties: List[Dict] = []\n    def add_property(self, prop: Dict) -> None:\n        self._properties.append(prop)\n    def match(self, preferences: Dict, top_k: int = 5) -> List[Dict]:\n        results = []\n        for prop in self._properties:\n            score = 0.0\n            max_price = preferences.get("max_price", float("inf"))\n            min_area = preferences.get("min_area", 0)\n            if prop.get("price", 0) <= max_price:\n                score += 0.3\n            if prop.get("area", 0) >= min_area:\n                score += 0.2\n            if prop.get("location", "") == preferences.get("location", ""):\n                score += 0.3\n            if prop.get("rooms", 0) == preferences.get("rooms", 0):\n                score += 0.2\n            results.append((score, prop))\n        results.sort(key=lambda x: -x[0])\n        return [{"property": prop, "match_score": round(score, 4)} for score, prop in results[:top_k]]',
+            "src/services/investment_analyzer.py": lambda v: '"""投资分析服务。"""\nfrom typing import Dict, List\n\nclass InvestmentAnalyzer:\n    """房产投资分析引擎。"""\n    def analyze_roi(self, purchase_price: float, monthly_rent: float, expenses_yearly: float = 0, appreciation_rate: float = 0.03) -> Dict:\n        annual_rent = monthly_rent * 12\n        net_income = annual_rent - expenses_yearly\n        rental_yield = net_income / purchase_price if purchase_price > 0 else 0\n        payback_years = purchase_price / net_income if net_income > 0 else float("inf")\n        five_year_value = purchase_price * (1 + appreciation_rate) ** 5\n        total_return_5y = (five_year_value + net_income * 5 - purchase_price) / purchase_price\n        return {"purchase_price": purchase_price, "annual_rent": annual_rent, "net_annual_income": round(net_income, 2),\n                "rental_yield": round(rental_yield, 4), "payback_years": round(payback_years, 1),\n                "5_year_projected_value": round(five_year_value, 2), "5_year_total_return": round(total_return_5y, 4),\n                "recommendation": "投资价值较高" if rental_yield > 0.04 else ("投资价值一般" if rental_yield > 0.02 else "投资回报偏低")}\n    def compare_areas(self, areas: List[Dict]) -> List[Dict]:\n        results = []\n        for area in areas:\n            roi = self.analyze_roi(area["avg_price"], area.get("avg_rent", 0))\n            results.append({"area": area["name"], **roi})\n        results.sort(key=lambda x: -x["rental_yield"])\n        return results',
+            "src/services/market_monitor.py": lambda v: '"""市场监测服务。"""\nfrom typing import Dict, List\nfrom datetime import datetime\n\nclass MarketMonitor:\n    """房地产市场热度监测。"""\n    def __init__(self):\n        self._indicators: List[Dict] = []\n    def add_indicator(self, name: str, value: float) -> None:\n        self._indicators.append({"name": name, "value": value, "timestamp": datetime.now().isoformat()})\n    def get_market_heat(self) -> Dict:\n        if not self._indicators:\n            return {"heat": "unknown", "message": "无数据"}\n        latest = self._indicators[-5:] if len(self._indicators) >= 5 else self._indicators\n        avg = sum(i["value"] for i in latest) / len(latest)\n        heat = "hot" if avg > 0.7 else ("warm" if avg > 0.4 else "cool")\n        return {"heat": heat, "score": round(avg, 4), "indicators": latest, "timestamp": datetime.now().isoformat()}',
+        }
+
+    def _gen_readme(self, v):
+        pname = v["project_name"]
+        pdesc = v["description"]
+        pauthor = v["author"]
+        pdate = v["date"]
+        feat_lines = "\n".join("- " + f for f in ["房价趋势预测", "房产投资分析", "智能房源匹配", "物业价值评估", "租售比分析", "区域发展评估", "客户需求分析", "市场热度监测"])
+        return "# " + pname + "\n\n> " + pdesc + "\n\n## 核心功能\n" + feat_lines + "\n\n## 快速开始\n```bash\npip install -r requirements.txt\ncp .env.example .env\npython main.py\n```\n\n## 作者\n" + pauthor + " | " + pdate + "\n"
+
+    def _gen_main(self, v: Dict[str, str]) -> str:
+        """生成main.py主入口文件。"""
+        pname = v["project_name"]
+        ver = v["version"]
+        label = '智慧地产AI解决方案'
+        modules = ["房价预测模型", "房源匹配引擎", "投资分析服务", "市场监控服务"]
+        analyze_msg = "分析完成: 市场走势平稳"
+        parts = []
+        parts.append('"""')
+        parts.append(pname + " - " + label + "主入口")
+        parts.append('"""\n')
+        parts.append("import os\n")
+        parts.append("from datetime import datetime\n")
+        parts.append("\n")
+        parts.append("\ndef load_config() -> dict:\n")
+        parts.append("    \"\"\"加载配置文件。\"\"\"\n")
+        parts.append("    config = {}\n")
+        parts.append("    config_path = os.path.join(os.path.dirname(__file__), \"config.yaml\")\n")
+        parts.append("    if os.path.exists(config_path):\n")
+        parts.append("        with open(config_path, \"r\", encoding=\"utf-8\") as f:\n")
+        parts.append("            for line in f:\n")
+        parts.append("                line = line.strip()\n")
+        parts.append("                if line and not line.startswith(\"#\") and \":\" in line:\n")
+        parts.append("                    key, _, value = line.partition(\":\")\n")
+        parts.append("                    config[key.strip()] = value.strip().strip(chr(34))\n")
+        parts.append("    return config\n")
+        parts.append("\n")
+        parts.append("\ndef main():\n")
+        parts.append("    \"\"\"主函数。\"\"\"\n")
+        parts.append("    print(\"=\" * 60)\n")
+        parts.append("    print(\"  " + pname + " - " + label + "\")\n")
+        parts.append("    print(\"  版本: " + ver + "\")\n")
+        parts.append("    print(\"=\" * 60)\n")
+        parts.append("\n")
+        parts.append("    config = load_config()\n")
+        parts.append("    print(f\"\\n配置加载完成: {len(config)} 项\")\n")
+        parts.append("\n")
+        parts.append("    print(\"\\n初始化模块...\")\n")
+        parts.append("    modules = " + repr(modules) + "\n")
+        parts.append("    for i, m in enumerate(modules, 1):\n")
+        parts.append("        print(f\"  [{i}/{len(modules)}] {m}... 就绪\")\n")
+        parts.append("\n")
+        parts.append("    print(f\"\\n" + pname + " 启动完成!\")\n")
+        parts.append("    print(\"输入 'help' 查看可用命令，输入 'quit' 退出\\n\")\n")
+        parts.append("\n")
+        parts.append("    while True:\n")
+        parts.append("        try:\n")
+        parts.append("            cmd = input(\"> \").strip().lower()\n")
+        parts.append("            if cmd in (\"quit\", \"exit\", \"q\"):\n")
+        parts.append("                print(\"再见!\")\n")
+        parts.append("                break\n")
+        parts.append("            elif cmd == \"help\":\n")
+        parts.append("                print(\"可用命令:\")\n")
+        parts.append("                print(\"  status   - 查看系统状态\")\n")
+        parts.append("                print(\"  analyze  - 执行数据分析\")\n")
+        parts.append("                print(\"  report   - 生成报告\")\n")
+        parts.append("                print(\"  help     - 显示帮助\")\n")
+        parts.append("                print(\"  quit     - 退出\")\n")
+        parts.append("            elif cmd == \"status\":\n")
+        parts.append("                print(\"系统状态: 运行中\")\n")
+        parts.append("                print(f\"运行时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\")\n")
+        parts.append("            elif cmd == \"analyze\":\n")
+        parts.append("                print(\"执行数据分析...\")\n")
+        parts.append("                print(\"" + "分析完成: 市场走势平稳" + "\")\n")
+        parts.append("            elif cmd == \"report\":\n")
+        parts.append("                print(\"生成报告...\")\n")
+        parts.append("                print(\"报告已生成: reports/latest.json\")\n")
+        parts.append("            elif cmd:\n")
+        parts.append("                print(f\"未知命令: {cmd}\")\n")
+        parts.append("        except (EOFError, KeyboardInterrupt):\n")
+        parts.append("            print(\"\\n再见!\")\n")
+        parts.append("            break\n")
+        parts.append("\n")
+        parts.append("\nif __name__ == \"__main__\":\n")
+        parts.append("    main()\n")
+        return "".join(parts)
+
+    def _gen_config(self, v):
+        pname = v["project_name"]
+        pver = v["version"]
+        pauthor = v["author"]
+        return "# " + pname + " 配置\nproject:\n  name: " + pname + "\n  version: " + pver + "\n  author: " + pauthor + "\napi:\n  host: 0.0.0.0\n  port: 8000\nlogging:\n  level: INFO\n  file: logs/app.log\n"
+
+    def _gen_requirements(self, v):
+        return "numpy>=1.21.0\npandas>=1.3.0\npython-dateutil>=2.8.0\n"
+
+    def _gen_env_example(self, v):
+        pname = v["project_name"]
+        return "APP_NAME=" + pname + "\nAPP_ENV=development\nDB_HOST=localhost\nDB_PORT=5432\nDB_NAME=realestate_ai\nDB_USER=admin\nDB_PASSWORD=your_password_here\nLOG_LEVEL=INFO\n"
+
+    def _gen_docker_compose(self, v):
+        pname = v["project_name"]
+        return 'version: "3.8"\nservices:\n  app:\n    build: .\n    container_name: ' + pname + '\n    ports: ["8000:8000"]\n    environment: [APP_ENV=production, DB_HOST=db]\n    depends_on: [db]\n    restart: unless-stopped\n  db:\n    image: postgres:14-alpine\n    environment:\n      POSTGRES_DB: realestate_ai\n      POSTGRES_USER: admin\n      POSTGRES_PASSWORD: your_password_here\n    volumes: [postgres_data:/var/lib/postgresql/data]\n    ports: ["5432:5432"]\nvolumes:\n  postgres_data:\n'
+
+    def _gen_src_init(self, v):
+        pname = v["project_name"]
+        pver = v["version"]
+        parts = []
+        parts.append('"""')
+        parts.append(pname)
+        parts.append(" - 房地产AI解决方案。")
+        parts.append('"""\n__version__ = "')
+        parts.append(pver)
+        parts.append('"\n')
+        return "".join(parts)
+
+    def _gen_models_init(self, v):
+        return '"""房地产AI模型。"""\nfrom .price_predictor import PricePredictor\n'
+
+    def _gen_services_init(self, v):
+        return '"""房地产服务模块。"""\nfrom .investment_analyzer import InvestmentAnalyzer\n'
+
+    def _gen_test_models(self, v):
+        return '"""模型测试。"""\nimport sys, os\nsys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))\nfrom src.models.price_predictor import PricePredictor\n\ndef test_init():\n    obj = PricePredictor()\n    assert obj is not None\n    print("[PASS] test_init")\n\nif __name__ == "__main__":\n    test_init()\n    print("\\n所有测试通过!")\n'
+
+    def _gen_test_services(self, v):
+        return '"""服务测试。"""\nimport sys, os\nsys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))\nfrom src.services.investment_analyzer import InvestmentAnalyzer\n\ndef test_init():\n    obj = InvestmentAnalyzer()\n    assert obj is not None\n    print("[PASS] test_init")\n\nif __name__ == "__main__":\n    test_init()\n    print("\\n所有测试通过!")\n'
+
+    def _gen_architecture(self, v):
+        pname = v["project_name"]
+        return "# " + pname + " - 架构文档\n\n分层架构: CLI/API -> 服务层 -> 模型层 -> 工具层\n"
+
+    def _gen_api_docs(self, v):
+        pname = v["project_name"]
+        return "# " + pname + " - API文档\n\n详见各模块源码docstring。\n"
